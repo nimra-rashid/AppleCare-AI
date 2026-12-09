@@ -12,7 +12,7 @@ st.set_page_config(
     layout="wide"
 )
 
- MODEL_PATH = "apple_mobilenetv2_clean_final.keras"
+MODEL_PATH = "apple_mobilenetv2_clean_final.keras"
 
 CLASS_NAMES = [
     "Apple___Apple_scab",
