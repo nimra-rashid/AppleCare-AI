@@ -45,7 +45,6 @@ DISEASE_INFO = {
 }
 
 
-
 @st.cache_resource
 def load_models():
     model = tf.keras.models.load_model(MODEL_PATH)
@@ -77,9 +76,7 @@ def load_models():
 def make_gradcam_heatmap(img_array, grad_model, pred_index):
 
     with tf.GradientTape() as tape:
-
         conv_outputs, predictions = grad_model(img_array)
-
         class_score = predictions[:, pred_index]
 
     grads = tape.gradient(class_score, conv_outputs)
@@ -170,9 +167,7 @@ div.stButton > button:hover {
 with st.sidebar:
 
     st.markdown("## 🍃 AppleCare AI")
-
     st.caption("Apple Plant Disease Detection")
-
     st.markdown("---")
 
     page = st.radio(
@@ -181,9 +176,7 @@ with st.sidebar:
     )
 
     st.markdown("---")
-
     st.success("AI Model: Ready")
-
     st.caption("MobileNetV2 • 4 Apple Categories")
 
 
@@ -314,7 +307,6 @@ if page == "Dashboard":
                         }
 
                         st.session_state["original_image"] = original_image
-
                         st.session_state["gradcam_image"] = gradcam_image
 
                     except Exception as e:
@@ -329,6 +321,35 @@ if page == "Dashboard":
         if "prediction" in st.session_state:
 
             result = st.session_state["prediction"]
+
+            confidence = result["confidence"]
+
+            # Confidence Indicator
+            if confidence >= 80:
+                confidence_level = "High"
+                confidence_message = (
+                    "The model gives a high confidence score. "
+                    "This does not guarantee a correct prediction."
+                )
+
+            elif confidence >= 60:
+                confidence_level = "Moderate"
+                confidence_message = (
+                    "Please verify the result with visible leaf symptoms."
+                )
+
+            else:
+                confidence_level = "Low"
+                confidence_message = (
+                    "The prediction is uncertain. Upload a clearer image "
+                    "or seek expert verification."
+                )
+
+            st.markdown(
+                f"**Confidence Indicator: {confidence_level}**"
+            )
+
+            st.info(confidence_message)
 
             st.markdown(
                 textwrap.dedent(f"""
@@ -370,7 +391,6 @@ if page == "Dashboard":
     if "gradcam_image" in st.session_state:
 
         st.markdown("---")
-
         st.markdown("### 🧠 AI Visual Explanation")
 
         st.caption(
@@ -424,11 +444,8 @@ elif page == "Supported Categories":
         st.markdown(
             f"""
             <div class="info-card">
-
                 <h3>🍃 {name}</h3>
-
                 <p>{description}</p>
-
             </div>
             """,
             unsafe_allow_html=True
@@ -445,32 +462,23 @@ elif page == "About":
 
     st.markdown("""
     <div class="info-card">
-
         <h3>🌱 Project Overview</h3>
-
         <p>
         AppleCare AI is an AI-based apple plant disease detection system.
         It analyzes uploaded apple leaf images and predicts their category.
         </p>
-
     </div>
 
     <div class="info-card">
-
         <h3>🧠 Deep Learning Model</h3>
-
         <p>MobileNetV2 with transfer learning.</p>
-
     </div>
 
     <div class="info-card">
-
         <h3>🔍 AI Visual Explanation</h3>
-
         <p>
         Grad-CAM highlights image regions that contribute
         to the model's prediction.
         </p>
-
     </div>
     """, unsafe_allow_html=True)
